@@ -1,27 +1,34 @@
 import { useEffect, useState } from "react";
+import { API_PRODUCTS, ABORT_ERROR } from "../constants";
 
 export function useProducts() {
   const [products, setProducts] = useState([]);
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("all");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch("/api/products")
-      .then(r => r.json())
-      .then(data => setProducts(data));
+    // Cancela petición cuando en onMount se desmonta el componente 
+    const controller = new AbortController();
+    const fetchData = () => {
+      setIsLoading(true);
+      setError(null);
+      fetch(API_PRODUCTS, { signal: controller.signal})
+        .then(r => r.json())
+        .then(data => setProducts(data))
+        .catch((e) => {
+          if (e.name !== ABORT_ERROR) setError(e.name);
+        })
+        .finally(() => {
+          setIsLoading(false)
+        })
+    }
+    fetchData();
+    return () => controller.abort();
   }, []);
 
-  const filtered = products.filter(p => {
-    if (category !== "all" && p.category !== category) return false;
-    if (!p.name.toLowerCase().includes(search.toLowerCase())) return false;
-    return true;
-  });
-
   return {
-    products: filtered,
-    search,
-    setSearch,
-    category,
-    setCategory
+    products,
+    isLoading,
+    error,
   };
 }

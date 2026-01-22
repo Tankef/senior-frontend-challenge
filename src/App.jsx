@@ -1,19 +1,40 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import { ProductList } from "./components/ProductList";
-import { Filters } from "./components/Filters";
-import { useProducts } from './hooks/useProducts';
+import { lazy, Suspense } from "react";
+import "./App.css";
+
+import { useProducts } from "./hooks/useProducts";
+import { useProductFilters } from "./hooks/useProductFilters";
+import { useDebounce } from "./hooks/useDebounce";
+import { useFilteredProducts } from "./hooks/useFilteredProducts";
+
+const ProductList = lazy(() =>
+  import("./components/ProductList").then(module => ({ default: module.ProductList }))
+);
+const Filters = lazy(() => 
+  import("./components/Filters").then(module => ({ default: module.Filters }))
+);
 
 export default function App() {
-  const state = useProducts();
+  const { products } = useProducts();
+  const { search, setSearch, category, setCategory } = useProductFilters();
 
+  const debouncedSearch = useDebounce(search, 200);
+  const filteredProducts = useFilteredProducts(products, {
+    search: debouncedSearch,
+    category,
+  });
+  
   return (
     <div>
-      <h1>Tienda</h1>
-      <Filters {...state} />
-      <ProductList products={state.products} />
+      <Suspense fallback={<div>Loading...</div>}>
+        <h1>Tienda</h1>
+        <Filters 
+          search={search}
+          onSearchChange={setSearch}
+          category={category}
+          onCategoryChange={setCategory} 
+        />
+        <ProductList products={filteredProducts || []} />
+      </Suspense>
     </div>
   );
 }
