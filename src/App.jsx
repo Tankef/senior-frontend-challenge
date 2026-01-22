@@ -9,6 +9,9 @@ import { useProducts } from './hooks/useProducts';
 export default function App() {
   const state = useProducts();
 
+  if (state.isLoading) return <p>Cargando...</p>;
+  if (state.error) return <p>Error al cargar productos</p>;
+
   return (
     <div>
       <h1>Tienda</h1>

@@ -1,4 +1,6 @@
-export function ProductItem({ product }) {
+import React from "react";
+
+export const ProductItem = React.memo(function ProductItem({ product }) {
   console.log("render", product.name);
 
   return (
@@ -7,4 +9,4 @@ export function ProductItem({ product }) {
       <p>{product.price}</p>
     </div>
   );
-}
+});
