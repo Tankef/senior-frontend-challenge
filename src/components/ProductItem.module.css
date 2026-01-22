@@ -1,0 +1,11 @@
+.item {
+  border: 1px solid #ccc;
+  padding: 2rem;
+  margin: 0.5rem;
+  border-radius: 0.5rem;
+}
+.item:hover {
+  background-color: rgb(74 222 128 / .4);
+  border: 1px solid rgb(74 222 128);
+  color: rgb(23 37 84 / 1);
+}

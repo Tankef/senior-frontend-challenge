@@ -1,0 +1,24 @@
+input {
+  box-sizing: border-box;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  border: 2px solid rgb(74 222 128 / .4);
+  color: rgb(23 37 84 / 1);
+}
+
+select {
+  box-sizing: border-box;
+  padding: 0.5rem;
+  margin-left: 1rem;
+  margin-bottom: 1rem;
+  border: 2px solid rgb(74 222 128 / .4);
+  color: rgb(23 37 84 / 1);
+}
+
+select:focus, input:focus {
+  outline: 2px solid rgb(74 222 128 / .4);
+}
+
+select option::selection {
+  background-color: rgb(74 222 128 / .4);
+}
